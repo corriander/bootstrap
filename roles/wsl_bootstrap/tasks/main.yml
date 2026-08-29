@@ -32,25 +32,6 @@
     state: directory
     mode: "0755"
 
-- name: Check whether Ubuntu/Debian fdfind binary exists
-  ansible.builtin.stat:
-    path: /usr/bin/fdfind
-  register: bootstrap_fdfind_stat
-
-- name: Check whether fd shim already exists
-  ansible.builtin.stat:
-    path: "{{ ansible_env.HOME }}/.local/bin/fd"
-  register: bootstrap_fd_shim_stat
-
-- name: Provide fd shim for Debian-style fdfind packaging
-  ansible.builtin.file:
-    src: /usr/bin/fdfind
-    dest: "{{ ansible_env.HOME }}/.local/bin/fd"
-    state: link
-  when:
-    - bootstrap_fdfind_stat.stat.exists
-    - not bootstrap_fd_shim_stat.stat.exists
-
 - name: Ensure vcsh repository directory exists
   ansible.builtin.file:
     path: "{{ dotfiles_bootstrap_vcsh_repo_dir }}"
