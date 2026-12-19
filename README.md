@@ -1,3 +1,7 @@
+> **Archived (December 2026).** This repository has moved to a private,
+> self-hosted forge and merged with its private companion. It is kept here,
+> read-only, for history; nothing in it is maintained.
+
 # bootstrap
 
 Idempotent host bootstrap for personal Unix-like environments.
